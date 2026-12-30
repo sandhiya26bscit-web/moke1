@@ -5,6 +5,7 @@ import '../models/expense_analytics.dart';
 import '../models/payment_reminder.dart';
 import '../theme/app_theme.dart';
 import '../widgets/expense_charts.dart';
+import 'rental_export_screen.dart';
 
 enum AnalyticsPeriod {
   threeMonths,
@@ -77,6 +78,20 @@ class _ExpenseAnalyticsScreenState extends State<ExpenseAnalyticsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Expense Analytics'),
+        actions: [
+          IconButton(
+            key: const Key('open_rental_export_button'),
+            tooltip: 'Export PDF',
+            icon: const Icon(Icons.picture_as_pdf_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const RentalExportScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
