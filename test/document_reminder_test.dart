@@ -31,6 +31,24 @@ void main() {
       final permit = docs[3];
       expect(permit.statusAt(referenceDate), DocumentExpiryStatus.expired);
       expect(permit.remainingLabel(referenceDate), 'Expired 10 days ago');
+
+      final dueToday = TrackedDocument(
+        id: 'due_today',
+        title: 'Today Doc',
+        category: DocumentCategory.permitAndPass,
+        referenceNumber: 'REF-0',
+        issuedDate: referenceDate.subtract(const Duration(days: 30)),
+        expiryDate: referenceDate,
+      );
+      expect(dueToday.remainingLabel(referenceDate), 'Expires today');
+      expect(
+        dueToday.remainingLabel(referenceDate.subtract(const Duration(days: 1))),
+        '1 day left',
+      );
+      expect(
+        dueToday.remainingLabel(referenceDate.add(const Duration(days: 1))),
+        'Expired 1 day ago',
+      );
     });
   });
 
