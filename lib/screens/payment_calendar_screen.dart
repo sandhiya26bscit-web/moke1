@@ -5,6 +5,7 @@ import '../models/agreement_expiry.dart';
 import '../models/payment_reminder.dart';
 import '../theme/app_theme.dart';
 import '../widgets/monthly_payment_calendar.dart';
+import 'utility_bill_screen.dart';
 
 class PaymentCalendarScreen extends StatefulWidget {
   const PaymentCalendarScreen({
@@ -121,6 +122,20 @@ class _PaymentCalendarScreenState extends State<PaymentCalendarScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Payment Calendar'),
+        actions: [
+          IconButton(
+            key: const Key('open_utility_bills_button'),
+            tooltip: 'Utility Bill Tracker',
+            icon: const Icon(Icons.receipt_long_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const UtilityBillTrackerScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
