@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/privacy_security.dart';
 import '../theme/app_theme.dart';
+import 'backup_restore_screen.dart';
 
 class AppLockGate extends StatefulWidget {
   const AppLockGate({
@@ -223,6 +224,20 @@ class _PrivacySecurityScreenState extends State<PrivacySecurityScreen> {
         return Scaffold(
           appBar: AppBar(
             title: const Text('App Lock & Privacy'),
+            actions: [
+              IconButton(
+                key: const Key('open_backup_restore_button'),
+                tooltip: 'Backup & Restore',
+                icon: const Icon(Icons.backup_outlined),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const BackupRestoreScreen(),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
           body: ListView(
             padding: const EdgeInsets.all(16),
