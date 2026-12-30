@@ -50,6 +50,25 @@ void main() {
       expect(unsupported.toggleBiometric(true), isFalse);
       expect(unsupported.settings.biometricEnabled, isFalse);
     });
+
+    test('disabling app lock clears biometric flag and updates preferences', () {
+      final controller = SecurityController();
+      controller.setPin('2468');
+      controller.toggleBiometric(true);
+      expect(controller.settings.biometricEnabled, isTrue);
+
+      controller.toggleAppLock(false);
+      expect(controller.settings.appLockEnabled, isFalse);
+      expect(controller.settings.biometricEnabled, isFalse);
+
+      controller.updatePrivacyPreferences(
+        hideSensitiveAmounts: true,
+        autoLockTimeout: AutoLockTimeout.immediate,
+      );
+      expect(controller.settings.hideSensitiveAmounts, isTrue);
+      expect(controller.settings.autoLockTimeout, AutoLockTimeout.immediate);
+      expect(AutoLockTimeout.immediate.label, 'Immediately');
+    });
   });
 
   group('PrivacySecurityScreen & AppLockGate widget tests', () {
