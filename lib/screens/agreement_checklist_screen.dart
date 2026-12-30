@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/agreement_checklist_data.dart';
 import '../models/agreement_checklist.dart';
 import '../theme/app_theme.dart';
+import 'document_reminder_screen.dart';
 
 class RentalAgreementChecklistScreen extends StatefulWidget {
   const RentalAgreementChecklistScreen({
@@ -60,6 +61,20 @@ class _RentalAgreementChecklistScreenState
     return Scaffold(
       appBar: AppBar(
         title: const Text('Agreement Checklist'),
+        actions: [
+          IconButton(
+            key: const Key('open_document_reminders_button'),
+            tooltip: 'Document Reminders',
+            icon: const Icon(Icons.notifications_active_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const DocumentReminderScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
