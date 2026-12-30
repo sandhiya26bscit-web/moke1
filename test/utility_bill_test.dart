@@ -24,6 +24,20 @@ void main() {
       expect(grouped[DateTime(2026, 12, 1)]?.length, 4);
       expect(grouped[DateTime(2026, 11, 1)]?.length, 2);
     });
+
+    test('copyWith clears paidDate when reverting to pending', () {
+      final paidBill = UtilityBillData.sampleBills()[1];
+      expect(paidBill.paidDate, isNotNull);
+
+      final reverted = paidBill.copyWith(
+        status: BillPaymentStatus.pending,
+        clearPaidDate: true,
+      );
+      expect(reverted.status, BillPaymentStatus.pending);
+      expect(reverted.paidDate, isNull);
+      expect(UtilityType.gas.label, 'Gas');
+      expect(BillPaymentStatus.overdue.label, 'Overdue');
+    });
   });
 
   group('UtilityBillTrackerScreen widget tests', () {
