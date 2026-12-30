@@ -59,6 +59,19 @@ void main() {
       expect(pdfString.contains('3. Expense Records'), isFalse);
       expect(pdfString.contains('4. Rental Agreement Checklist'), isFalse);
     });
+
+    test('sanitizes special PDF characters and handles empty builder', () {
+      final emptyBuilder = PdfDocumentBuilder();
+      final emptyBuilt = emptyBuilder.build();
+      expect(emptyBuilt.pageCount, 1);
+      expect(latin1.decode(emptyBuilt.bytes), contains('Empty Document'));
+
+      final special = PdfDocumentBuilder()
+        ..addTitle(r'Rent (Apt 4B) \ ₹24,000');
+      final built = special.build();
+      final raw = latin1.decode(built.bytes);
+      expect(raw, contains(r'Rent \(Apt 4B\) \\ INR 24,000'));
+    });
   });
 
   group('RentalExportScreen widget tests', () {
