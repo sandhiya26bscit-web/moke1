@@ -27,6 +27,13 @@ void main() {
       final searchMatches = events.filterAndSort(query: 'inspection');
       expect(searchMatches.length, 1);
       expect(searchMatches.first.id, 'tl_move_in_inspection');
+      expect(TimelineEventType.maintenance.label, 'Maintenance');
+      expect(TimelineEventStatus.dueSoon.label, 'Due Soon');
+
+      final reopened = searchMatches.first.copyWith(
+        status: TimelineEventStatus.upcoming,
+      );
+      expect(reopened.status, TimelineEventStatus.upcoming);
     });
   });
 
