@@ -19,6 +19,10 @@ void main() {
       expect(records.completedExpenses, 2700);
       expect(formatRepairExpense(4250), '₹4,250');
       expect(formatRepairExpense(650), '₹650');
+      expect(formatRepairExpense(0), '₹0');
+      expect(formatRepairExpense(125000), '₹125,000');
+      expect(RepairStatus.inProgress.label, 'In Progress');
+      expect(RepairPaidBy.shared.label, 'Shared');
     });
   });
 
