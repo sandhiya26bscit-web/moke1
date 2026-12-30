@@ -7,6 +7,7 @@ import '../widgets/agreement_clause_card.dart';
 import '../widgets/document_checklist_tile.dart';
 import '../widgets/duration_overview_card.dart';
 import 'agreement_checklist_screen.dart';
+import 'property_comparison_screen.dart';
 
 class RentalAgreementScreen extends StatefulWidget {
   const RentalAgreementScreen({
@@ -74,6 +75,18 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
         appBar: AppBar(
           title: Text(content.title),
           actions: [
+            IconButton(
+              key: const Key('open_property_comparison_button'),
+              tooltip: 'Compare Properties',
+              icon: const Icon(Icons.compare_arrows_outlined),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PropertyComparisonScreen(),
+                  ),
+                );
+              },
+            ),
             IconButton(
               key: const Key('open_checklist_button'),
               tooltip: 'Agreement Checklist',
