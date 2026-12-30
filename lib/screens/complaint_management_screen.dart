@@ -5,6 +5,7 @@ import '../models/complaint.dart';
 import '../theme/app_theme.dart';
 import '../widgets/complaint_card.dart';
 import '../widgets/complaint_dialogs.dart';
+import 'tenant_feedback_screen.dart';
 
 class ComplaintManagementScreen extends StatefulWidget {
   const ComplaintManagementScreen({
@@ -111,6 +112,20 @@ class _ComplaintManagementScreenState extends State<ComplaintManagementScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Complaints'),
+        actions: [
+          IconButton(
+            key: const Key('open_tenant_feedback_button'),
+            tooltip: 'Tenant Feedback',
+            icon: const Icon(Icons.rate_review_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const TenantFeedbackScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('submit_complaint_fab'),
