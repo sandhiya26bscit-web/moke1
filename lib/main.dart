@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'screens/rental_agreement_screen.dart';
+import 'screens/app_shell.dart';
 import 'theme/app_theme.dart';
 
 void main() {
@@ -15,7 +15,7 @@ class RentalAgreementApp extends StatelessWidget {
     return MaterialApp(
       title: 'Rental Agreement',
       theme: AgreementTheme.light,
-      home: const RentalAgreementScreen(),
+      home: const AppShell(),
     );
   }
 }
