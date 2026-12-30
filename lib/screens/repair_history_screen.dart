@@ -77,6 +77,7 @@ class _RepairHistoryScreenState extends State<RepairHistoryScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('add_repair_fab'),
+        heroTag: 'repair_history_fab',
         onPressed: _openAddDialog,
         icon: const Icon(Icons.add),
         label: const Text('Add Repair'),

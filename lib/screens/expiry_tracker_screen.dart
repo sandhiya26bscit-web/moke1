@@ -109,6 +109,7 @@ class _ExpiryTrackerScreenState extends State<ExpiryTrackerScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('add_agreement_fab'),
+        heroTag: 'expiry_tracker_fab',
         onPressed: _openAddDialog,
         icon: const Icon(Icons.add),
         label: const Text('Add Agreement'),

@@ -114,6 +114,7 @@ class _ComplaintManagementScreenState extends State<ComplaintManagementScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('submit_complaint_fab'),
+        heroTag: 'complaint_management_fab',
         onPressed: _openSubmitDialog,
         icon: const Icon(Icons.add),
         label: const Text('Submit Complaint'),

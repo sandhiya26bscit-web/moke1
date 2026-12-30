@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/agreement_clause_card.dart';
 import '../widgets/document_checklist_tile.dart';
 import '../widgets/duration_overview_card.dart';
+import 'agreement_checklist_screen.dart';
 
 class RentalAgreementScreen extends StatefulWidget {
   const RentalAgreementScreen({
@@ -72,6 +73,20 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(content.title),
+          actions: [
+            IconButton(
+              key: const Key('open_checklist_button'),
+              tooltip: 'Agreement Checklist',
+              icon: const Icon(Icons.checklist_rtl_outlined),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const RentalAgreementChecklistScreen(),
+                  ),
+                );
+              },
+            ),
+          ],
           bottom: TabBar(
             isScrollable: false,
             tabs: AgreementCategory.values
