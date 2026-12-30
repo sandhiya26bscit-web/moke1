@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 import '../widgets/add_agreement_dialog.dart';
 import '../widgets/expiry_tracker_card.dart';
 import 'payment_calendar_screen.dart';
+import 'rental_timeline_screen.dart';
 
 class ExpiryTrackerScreen extends StatefulWidget {
   const ExpiryTrackerScreen({
@@ -108,6 +109,18 @@ class _ExpiryTrackerScreenState extends State<ExpiryTrackerScreen> {
       appBar: AppBar(
         title: const Text('Expiry Tracker'),
         actions: [
+          IconButton(
+            key: const Key('open_rental_timeline_button'),
+            tooltip: 'Rental Timeline',
+            icon: const Icon(Icons.timeline_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const RentalTimelineScreen(),
+                ),
+              );
+            },
+          ),
           IconButton(
             key: const Key('open_payment_calendar_button'),
             tooltip: 'Payment Calendar',
