@@ -13,6 +13,7 @@ import '../widgets/recently_viewed_section.dart';
 import 'agreement_checklist_screen.dart';
 import 'emergency_info_screen.dart';
 import 'knowledge_library_screen.dart';
+import 'privacy_security_screen.dart';
 import 'property_comparison_screen.dart';
 
 class RentalAgreementScreen extends StatefulWidget {
@@ -161,6 +162,18 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
           title: Text(l10n.rentalAgreementTitle),
           actions: [
             const LanguageSelectorButton(),
+            IconButton(
+              key: const Key('open_privacy_security_button'),
+              tooltip: 'App Lock & Privacy',
+              icon: const Icon(Icons.lock_outline),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PrivacySecurityScreen(),
+                  ),
+                );
+              },
+            ),
             IconButton(
               key: const Key('open_knowledge_library_button'),
               tooltip: 'Knowledge Library',
