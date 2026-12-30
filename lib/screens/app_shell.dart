@@ -4,6 +4,7 @@ import 'complaint_management_screen.dart';
 import 'expiry_tracker_screen.dart';
 import 'house_inspection_screen.dart';
 import 'rental_agreement_screen.dart';
+import 'repair_history_screen.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({
@@ -36,6 +37,7 @@ class _AppShellState extends State<AppShell> {
           ExpiryTrackerScreen(),
           HouseInspectionScreen(),
           ComplaintManagementScreen(),
+          RepairHistoryScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -61,6 +63,11 @@ class _AppShellState extends State<AppShell> {
             icon: Icon(Icons.support_agent_outlined),
             selectedIcon: Icon(Icons.support_agent),
             label: 'Complaints',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.build_outlined),
+            selectedIcon: Icon(Icons.build),
+            label: 'Repairs',
           ),
         ],
       ),
