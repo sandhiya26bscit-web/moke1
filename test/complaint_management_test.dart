@@ -30,6 +30,14 @@ void main() {
       expect(updated.notes.length, 2);
       expect(updated.updatedAt, updatedAt);
     });
+
+    test('provides readable labels for categories, priorities, and statuses', () {
+      expect(ComplaintCategory.plumbing.label, 'Plumbing');
+      expect(ComplaintCategory.electrical.label, 'Electrical');
+      expect(ComplaintPriority.high.label, 'High');
+      expect(ComplaintStatus.inProgress.label, 'In Progress');
+      expect(ComplaintStatus.closed.label, 'Closed');
+    });
   });
 
   group('ComplaintManagementScreen widget tests', () {
