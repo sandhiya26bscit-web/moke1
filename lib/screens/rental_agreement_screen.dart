@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/rental_agreement_data.dart';
 import '../l10n/app_localizations.dart';
+import '../models/recent_topic.dart';
 import '../models/rental_agreement.dart';
 import '../theme/app_theme.dart';
 import '../widgets/agreement_clause_card.dart';
 import '../widgets/document_checklist_tile.dart';
 import '../widgets/duration_overview_card.dart';
 import '../widgets/language_selector_button.dart';
+import '../widgets/recently_viewed_section.dart';
 import 'agreement_checklist_screen.dart';
 import 'emergency_info_screen.dart';
 import 'knowledge_library_screen.dart';
@@ -17,9 +19,11 @@ class RentalAgreementScreen extends StatefulWidget {
   const RentalAgreementScreen({
     super.key,
     this.content = RentalAgreementData.content,
+    this.recentTopicsController,
   });
 
   final RentalAgreementContent content;
+  final RecentTopicsController? recentTopicsController;
 
   @override
   State<RentalAgreementScreen> createState() => _RentalAgreementScreenState();
@@ -29,10 +33,23 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
   final TextEditingController _searchController = TextEditingController();
   final Set<String> _expandedIds = {};
   final Set<String> _checkedDocIds = {};
+  late final RecentTopicsController _recentTopicsController;
+  late final bool _ownsController;
+
+  @override
+  void initState() {
+    super.initState();
+    _ownsController = widget.recentTopicsController == null;
+    _recentTopicsController =
+        widget.recentTopicsController ?? RecentTopicsController();
+  }
 
   @override
   void dispose() {
     _searchController.dispose();
+    if (_ownsController) {
+      _recentTopicsController.dispose();
+    }
     super.dispose();
   }
 
@@ -48,11 +65,61 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
     }).toList();
   }
 
-  void _toggleExpanded(String id) {
+  TopicSourceType _sourceTypeForCategory(AgreementCategory category) {
+    switch (category) {
+      case AgreementCategory.importantClauses:
+        return TopicSourceType.agreementClause;
+      case AgreementCategory.tenantResponsibilities:
+        return TopicSourceType.tenantResponsibility;
+      case AgreementCategory.durationAndRenewal:
+        return TopicSourceType.durationTerm;
+      case AgreementCategory.documentation:
+        return TopicSourceType.documentation;
+    }
+  }
+
+  void _toggleExpanded(AgreementItem item) {
+    final willExpand = !_expandedIds.contains(item.id);
     setState(() {
-      if (!_expandedIds.add(id)) {
-        _expandedIds.remove(id);
+      if (willExpand) {
+        _expandedIds.add(item.id);
+      } else {
+        _expandedIds.remove(item.id);
       }
+    });
+    if (willExpand) {
+      _recentTopicsController.recordView(
+        id: item.id,
+        title: item.title,
+        subtitle: item.summary,
+        sourceType: _sourceTypeForCategory(item.category),
+      );
+    }
+  }
+
+  void _openRecentTopic(BuildContext tabContext, RecentTopic topic) {
+    if (topic.sourceType == TopicSourceType.knowledgeLibrary) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => KnowledgeLibraryScreen(
+            recentTopicsController: _recentTopicsController,
+            initialExpandedId: topic.id,
+          ),
+        ),
+      );
+      return;
+    }
+
+    final tabIndex = switch (topic.sourceType) {
+      TopicSourceType.agreementClause => 0,
+      TopicSourceType.tenantResponsibility => 1,
+      TopicSourceType.durationTerm => 2,
+      TopicSourceType.documentation => 3,
+      TopicSourceType.knowledgeLibrary => 0,
+    };
+    DefaultTabController.maybeOf(tabContext)?.animateTo(tabIndex);
+    setState(() {
+      _expandedIds.add(topic.id);
     });
   }
 
@@ -101,7 +168,9 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
               onPressed: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const KnowledgeLibraryScreen(),
+                    builder: (_) => KnowledgeLibraryScreen(
+                      recentTopicsController: _recentTopicsController,
+                    ),
                   ),
                 );
               },
@@ -210,6 +279,25 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
               ),
             ),
             const Divider(height: 1, color: AgreementColors.border),
+            Builder(
+              builder: (tabContext) => AnimatedBuilder(
+                animation: _recentTopicsController,
+                builder: (context, _) {
+                  final topics = _recentTopicsController.topics;
+                  if (topics.isEmpty) return const SizedBox.shrink();
+                  return Container(
+                    color: AgreementColors.surface,
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+                    child: RecentlyViewedSection(
+                      topics: topics,
+                      onTapTopic: (topic) =>
+                          _openRecentTopic(tabContext, topic),
+                      onClearHistory: _recentTopicsController.clearHistory,
+                    ),
+                  );
+                },
+              ),
+            ),
             Expanded(
               child: TabBarView(
                 children: [
@@ -252,7 +340,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
           AgreementClauseCard(
             item: item,
             isExpanded: _expandedIds.contains(item.id),
-            onTap: () => _toggleExpanded(item.id),
+            onTap: () => _toggleExpanded(item),
           ),
           const SizedBox(height: 12),
         ],
@@ -278,7 +366,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
           AgreementClauseCard(
             item: item,
             isExpanded: _expandedIds.contains(item.id),
-            onTap: () => _toggleExpanded(item.id),
+            onTap: () => _toggleExpanded(item),
           ),
           const SizedBox(height: 12),
         ],
@@ -355,7 +443,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
               isChecked: _checkedDocIds.contains(item.id),
               isExpanded: _expandedIds.contains(item.id),
               onToggleChecked: (checked) => _toggleDocChecked(item.id, checked),
-              onToggleExpanded: () => _toggleExpanded(item.id),
+              onToggleExpanded: () => _toggleExpanded(item),
             ),
             const SizedBox(height: 10),
           ],

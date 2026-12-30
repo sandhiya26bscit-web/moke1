@@ -26,7 +26,7 @@ void main() {
     expect(find.text('Key points'), findsNothing);
     expect(find.text('Rent & Payment Schedule'), findsOneWidget);
 
-    await tester.tap(find.text('Rent & Payment Schedule'));
+    await tester.tap(find.text('Rent & Payment Schedule').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Key points'), findsOneWidget);
@@ -35,7 +35,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('Rent & Payment Schedule'));
+    await tester.tap(find.text('Rent & Payment Schedule').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Key points'), findsNothing);

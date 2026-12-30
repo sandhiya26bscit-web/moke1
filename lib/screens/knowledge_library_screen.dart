@@ -2,15 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/knowledge_library_data.dart';
 import '../models/knowledge_library.dart';
+import '../models/recent_topic.dart';
 import '../theme/app_theme.dart';
 
 class KnowledgeLibraryScreen extends StatefulWidget {
   const KnowledgeLibraryScreen({
     super.key,
     this.entries = KnowledgeLibraryData.entries,
+    this.recentTopicsController,
+    this.initialExpandedId,
   });
 
   final List<KnowledgeEntry> entries;
+  final RecentTopicsController? recentTopicsController;
+  final String? initialExpandedId;
 
   @override
   State<KnowledgeLibraryScreen> createState() => _KnowledgeLibraryScreenState();
@@ -24,7 +29,9 @@ class _KnowledgeLibraryScreenState extends State<KnowledgeLibraryScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.entries.isNotEmpty) {
+    if (widget.initialExpandedId != null) {
+      _expandedIds.add(widget.initialExpandedId!);
+    } else if (widget.entries.isNotEmpty) {
       _expandedIds.add(widget.entries.first.id);
     }
   }
@@ -35,12 +42,23 @@ class _KnowledgeLibraryScreenState extends State<KnowledgeLibraryScreen> {
     super.dispose();
   }
 
-  void _toggleExpanded(String id) {
+  void _toggleExpanded(KnowledgeEntry entry) {
+    final willExpand = !_expandedIds.contains(entry.id);
     setState(() {
-      if (!_expandedIds.add(id)) {
-        _expandedIds.remove(id);
+      if (willExpand) {
+        _expandedIds.add(entry.id);
+      } else {
+        _expandedIds.remove(entry.id);
       }
     });
+    if (willExpand) {
+      widget.recentTopicsController?.recordView(
+        id: entry.id,
+        title: entry.title,
+        subtitle: entry.summary,
+        sourceType: TopicSourceType.knowledgeLibrary,
+      );
+    }
   }
 
   Color _badgeBg(KnowledgeEntryType type) {
@@ -172,7 +190,7 @@ class _KnowledgeLibraryScreenState extends State<KnowledgeLibraryScreen> {
                 isExpanded: _expandedIds.contains(entry.id),
                 badgeBg: _badgeBg(entry.type),
                 badgeFg: _badgeFg(entry.type),
-                onTap: () => _toggleExpanded(entry.id),
+                onTap: () => _toggleExpanded(entry),
               ),
               const SizedBox(height: 10),
             ],
