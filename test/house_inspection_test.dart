@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moke1/data/house_inspection_data.dart';
 import 'package:moke1/main.dart';
+import 'package:moke1/models/house_inspection.dart';
 import 'package:moke1/screens/house_inspection_screen.dart';
 import 'package:moke1/theme/app_theme.dart';
 
@@ -15,6 +16,14 @@ void main() {
       expect(report.totalDamages, 3);
       expect(report.totalPhotos, 5);
       expect(report.roomsNeedingRepair, 1);
+    });
+
+    test('exposes condition, severity, and photo tag labels', () {
+      expect(ConditionRating.good.label, 'Good');
+      expect(ConditionRating.fair.label, 'Fair');
+      expect(ConditionRating.needsRepair.label, 'Needs Repair');
+      expect(DamageSeverity.high.label, 'High');
+      expect(PhotoTag.meterReading.label, 'Meter');
     });
   });
 
