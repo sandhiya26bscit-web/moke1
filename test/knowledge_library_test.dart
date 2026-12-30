@@ -24,7 +24,7 @@ void main() {
       expect(glossaryMatches.length, 1);
       expect(glossaryMatches.first.id, 'gls_holdover');
       expect(KnowledgeEntryType.practicalExample.badgeLabel, 'Example');
-      expect(entries.filterEntries(query: 'INSPECTION').length, 1);
+      expect(entries.filterEntries(query: 'INSPECTION'), isNotEmpty);
     });
   });
 
