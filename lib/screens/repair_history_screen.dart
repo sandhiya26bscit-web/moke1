@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repair_history_data.dart';
+import '../l10n/app_localizations.dart';
 import '../models/repair_record.dart';
 import '../theme/app_theme.dart';
 import '../widgets/add_repair_dialog.dart';
@@ -70,17 +71,18 @@ class _RepairHistoryScreenState extends State<RepairHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filteredRecords;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Repair History'),
+        title: Text(l10n.repairHistoryTitle),
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('add_repair_fab'),
         heroTag: 'repair_history_fab',
         onPressed: _openAddDialog,
         icon: const Icon(Icons.add),
-        label: const Text('Add Repair'),
+        label: Text(l10n.addRepair),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 92),

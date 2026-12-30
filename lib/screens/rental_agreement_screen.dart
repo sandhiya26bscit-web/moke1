@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/rental_agreement_data.dart';
+import '../l10n/app_localizations.dart';
 import '../models/rental_agreement.dart';
 import '../theme/app_theme.dart';
 import '../widgets/agreement_clause_card.dart';
 import '../widgets/document_checklist_tile.dart';
 import '../widgets/duration_overview_card.dart';
+import '../widgets/language_selector_button.dart';
 import 'agreement_checklist_screen.dart';
 import 'emergency_info_screen.dart';
 import 'knowledge_library_screen.dart';
@@ -67,16 +69,31 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
   @override
   Widget build(BuildContext context) {
     final content = widget.content;
+    final l10n = context.l10n;
     final totalDocs = content.requiredDocuments.length;
     final readyDocs = _checkedDocIds.length;
     final docProgress = totalDocs == 0 ? 0.0 : readyDocs / totalDocs;
+
+    String categoryLabel(AgreementCategory category) {
+      switch (category) {
+        case AgreementCategory.importantClauses:
+          return l10n.tabClauses;
+        case AgreementCategory.tenantResponsibilities:
+          return l10n.tabResponsibilities;
+        case AgreementCategory.durationAndRenewal:
+          return l10n.tabDuration;
+        case AgreementCategory.documentation:
+          return l10n.tabDocuments;
+      }
+    }
 
     return DefaultTabController(
       length: AgreementCategory.values.length,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(content.title),
+          title: Text(l10n.rentalAgreementTitle),
           actions: [
+            const LanguageSelectorButton(),
             IconButton(
               key: const Key('open_knowledge_library_button'),
               tooltip: 'Knowledge Library',
@@ -129,7 +146,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
           bottom: TabBar(
             isScrollable: false,
             tabs: AgreementCategory.values
-                .map((category) => Tab(text: category.label))
+                .map((category) => Tab(text: categoryLabel(category)))
                 .toList(),
           ),
         ),
@@ -142,7 +159,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    content.subtitle,
+                    l10n.rentalAgreementSubtitle,
                     style: const TextStyle(
                       fontSize: 13,
                       color: AgreementColors.textSecondary,

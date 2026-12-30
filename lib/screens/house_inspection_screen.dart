@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/house_inspection_data.dart';
+import '../l10n/app_localizations.dart';
 import '../models/agreement_expiry.dart';
 import '../models/house_inspection.dart';
 import '../theme/app_theme.dart';
@@ -92,10 +93,11 @@ class _HouseInspectionScreenState extends State<HouseInspectionScreen> {
   @override
   Widget build(BuildContext context) {
     final filteredRooms = _filteredRooms;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('House Inspection Report'),
+        title: Text(l10n.houseInspectionTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/complaint_data.dart';
+import '../l10n/app_localizations.dart';
 import '../models/complaint.dart';
 import '../theme/app_theme.dart';
 import '../widgets/complaint_card.dart';
@@ -108,10 +109,11 @@ class _ComplaintManagementScreenState extends State<ComplaintManagementScreen> {
   @override
   Widget build(BuildContext context) {
     final filtered = _filteredComplaints;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Complaints'),
+        title: Text(l10n.complaintsTitle),
         actions: [
           IconButton(
             key: const Key('open_tenant_feedback_button'),
@@ -132,7 +134,7 @@ class _ComplaintManagementScreenState extends State<ComplaintManagementScreen> {
         heroTag: 'complaint_management_fab',
         onPressed: _openSubmitDialog,
         icon: const Icon(Icons.add),
-        label: const Text('Submit Complaint'),
+        label: Text(l10n.submitComplaint),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 92),

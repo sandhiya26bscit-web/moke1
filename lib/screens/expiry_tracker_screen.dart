@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/agreement_expiry_data.dart';
+import '../l10n/app_localizations.dart';
 import '../models/agreement_expiry.dart';
 import '../theme/app_theme.dart';
 import '../widgets/add_agreement_dialog.dart';
@@ -104,10 +105,11 @@ class _ExpiryTrackerScreenState extends State<ExpiryTrackerScreen> {
   Widget build(BuildContext context) {
     final filtered = _filteredAgreements;
     final dueReminders = _dueRemindersCount;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Expiry Tracker'),
+        title: Text(l10n.expiryTrackerTitle),
         actions: [
           IconButton(
             key: const Key('open_rental_timeline_button'),
@@ -140,7 +142,7 @@ class _ExpiryTrackerScreenState extends State<ExpiryTrackerScreen> {
         heroTag: 'expiry_tracker_fab',
         onPressed: _openAddDialog,
         icon: const Icon(Icons.add),
-        label: const Text('Add Agreement'),
+        label: Text(l10n.addAgreement),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 92),
