@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moke1/data/emergency_info_data.dart';
 import 'package:moke1/main.dart';
+import 'package:moke1/models/emergency_info.dart';
 import 'package:moke1/screens/emergency_info_screen.dart';
 import 'package:moke1/theme/app_theme.dart';
 
@@ -17,6 +18,10 @@ void main() {
       expect(info.safetyProcedures.length, 3);
       expect(info.supportResources.length, 3);
       expect(info.contacts.where((c) => c.isCritical).length, 2);
+      expect(EmergencySectionFilter.safetyProcedures.label, 'Safety');
+      for (final proc in info.safetyProcedures) {
+        expect(proc.steps, isNotEmpty);
+      }
     });
   });
 
