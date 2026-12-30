@@ -5,6 +5,7 @@ import '../models/agreement_expiry.dart';
 import '../theme/app_theme.dart';
 import '../widgets/add_agreement_dialog.dart';
 import '../widgets/expiry_tracker_card.dart';
+import 'payment_calendar_screen.dart';
 
 class ExpiryTrackerScreen extends StatefulWidget {
   const ExpiryTrackerScreen({
@@ -106,6 +107,20 @@ class _ExpiryTrackerScreenState extends State<ExpiryTrackerScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Expiry Tracker'),
+        actions: [
+          IconButton(
+            key: const Key('open_payment_calendar_button'),
+            tooltip: 'Payment Calendar',
+            icon: const Icon(Icons.calendar_month_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const PaymentCalendarScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('add_agreement_fab'),
