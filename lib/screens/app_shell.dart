@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'expiry_tracker_screen.dart';
+import 'house_inspection_screen.dart';
 import 'rental_agreement_screen.dart';
 
 class AppShell extends StatefulWidget {
@@ -32,6 +33,7 @@ class _AppShellState extends State<AppShell> {
         children: const [
           RentalAgreementScreen(),
           ExpiryTrackerScreen(),
+          HouseInspectionScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -47,6 +49,11 @@ class _AppShellState extends State<AppShell> {
             icon: Icon(Icons.event_note_outlined),
             selectedIcon: Icon(Icons.event_note),
             label: 'Expiry Tracker',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.fact_check_outlined),
+            selectedIcon: Icon(Icons.fact_check),
+            label: 'Inspection',
           ),
         ],
       ),
