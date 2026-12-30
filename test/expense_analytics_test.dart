@@ -29,6 +29,20 @@ void main() {
       final pctSum = shares.fold<double>(0, (sum, s) => sum + s.percentage);
       expect(pctSum, closeTo(100.0, 0.01));
     });
+
+    test('handles empty and single-month datasets safely', () {
+      const empty = ExpenseAnalyticsSummary(months: []);
+      expect(empty.totalSpent, 0);
+      expect(empty.averageMonthlyExpense, 0);
+      expect(empty.highestSpendMonth, isNull);
+      expect(empty.trendDeltaPercent, 0);
+
+      final single = ExpenseAnalyticsSummary(
+        months: [ExpenseAnalyticsData.sampleMonths().first],
+      );
+      expect(single.trendDeltaPercent, 0);
+      expect(formatShortMonth(DateTime(2026, 7, 1)), 'Jul 26');
+    });
   });
 
   group('ExpenseAnalyticsScreen widget tests', () {
