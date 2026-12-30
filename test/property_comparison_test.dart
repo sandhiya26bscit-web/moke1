@@ -21,6 +21,17 @@ void main() {
       expect(props.lowestDeposit?.id, 'prop_oakridge');
       expect(props.mostFacilities?.id, 'prop_oakridge');
     });
+
+    test('returns null highlights when no properties are selected', () {
+      final noneSelected = PropertyComparisonData.sampleProperties()
+          .map((p) => p.copyWith(isSelected: false))
+          .toList();
+
+      expect(noneSelected.selectedProperties, isEmpty);
+      expect(noneSelected.lowestMonthlyOutlay, isNull);
+      expect(noneSelected.lowestDeposit, isNull);
+      expect(noneSelected.mostFacilities, isNull);
+    });
   });
 
   group('PropertyComparisonScreen widget tests', () {
