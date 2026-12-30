@@ -4,6 +4,7 @@ import '../data/knowledge_library_data.dart';
 import '../models/knowledge_library.dart';
 import '../models/recent_topic.dart';
 import '../theme/app_theme.dart';
+import 'learning_recommendations_screen.dart';
 
 class KnowledgeLibraryScreen extends StatefulWidget {
   const KnowledgeLibraryScreen({
@@ -97,6 +98,20 @@ class _KnowledgeLibraryScreenState extends State<KnowledgeLibraryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Knowledge Library'),
+        actions: [
+          IconButton(
+            key: const Key('open_recommendations_button'),
+            tooltip: 'Recommended Learning',
+            icon: const Icon(Icons.auto_awesome_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LearningRecommendationsScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
