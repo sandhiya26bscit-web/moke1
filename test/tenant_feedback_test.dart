@@ -16,6 +16,8 @@ void main() {
       expect(entries.countByCategory(FeedbackCategory.appExperience), 1);
       expect(entries.countByCategory(FeedbackCategory.featureSuggestion), 1);
       expect(entries.countByCategory(FeedbackCategory.bugOrIssue), 0);
+      expect(<TenantFeedbackEntry>[].averageRating, 0);
+      expect(FeedbackCategory.contentQuality.label, 'Content Quality');
     });
   });
 
