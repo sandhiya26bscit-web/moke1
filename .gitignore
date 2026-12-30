@@ -33,3 +33,11 @@ app.*.symbols
 
 # Obfuscation related
 app.*.map.json
+
+# Android Studio / Gradle local artifacts
+/android/.gradle/
+/android/local.properties
+/android/captures/
+/android/app/debug
+/android/app/profile
+/android/app/release

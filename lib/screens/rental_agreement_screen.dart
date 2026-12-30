@@ -159,11 +159,15 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
       length: AgreementCategory.values.length,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(l10n.rentalAgreementTitle),
+          title: Text(
+            l10n.rentalAgreementTitle,
+            overflow: TextOverflow.ellipsis,
+          ),
           actions: [
             const LanguageSelectorButton(),
             IconButton(
               key: const Key('open_privacy_security_button'),
+              visualDensity: VisualDensity.compact,
               tooltip: 'App Lock & Privacy',
               icon: const Icon(Icons.lock_outline),
               onPressed: () {
@@ -176,6 +180,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
             ),
             IconButton(
               key: const Key('open_knowledge_library_button'),
+              visualDensity: VisualDensity.compact,
               tooltip: 'Knowledge Library',
               icon: const Icon(Icons.menu_book_outlined),
               onPressed: () {
@@ -190,6 +195,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
             ),
             IconButton(
               key: const Key('open_emergency_info_button'),
+              visualDensity: VisualDensity.compact,
               tooltip: 'Emergency Info',
               icon: const Icon(Icons.emergency_outlined),
               onPressed: () {
@@ -202,6 +208,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
             ),
             IconButton(
               key: const Key('open_property_comparison_button'),
+              visualDensity: VisualDensity.compact,
               tooltip: 'Compare Properties',
               icon: const Icon(Icons.compare_arrows_outlined),
               onPressed: () {
@@ -214,6 +221,7 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
             ),
             IconButton(
               key: const Key('open_checklist_button'),
+              visualDensity: VisualDensity.compact,
               tooltip: 'Agreement Checklist',
               icon: const Icon(Icons.checklist_rtl_outlined),
               onPressed: () {
