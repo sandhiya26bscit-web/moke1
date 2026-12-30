@@ -217,11 +217,11 @@ void main() {
   ) async {
     await tester.pumpWidget(const RentalAgreementApp());
 
-    expect(find.text('Agreement Guide'), findsOneWidget);
-    expect(find.text('Expiry Tracker'), findsOneWidget);
+    expect(find.text('Agreement'), findsOneWidget);
+    expect(find.text('Expiry'), findsOneWidget);
     expect(find.text('Rental Agreement'), findsOneWidget);
 
-    await tester.tap(find.text('Expiry Tracker'));
+    await tester.tap(find.text('Expiry'));
     await tester.pumpAndSettle();
 
     expect(find.text('Add Agreement'), findsOneWidget);

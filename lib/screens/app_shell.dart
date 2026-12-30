@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'complaint_management_screen.dart';
 import 'expiry_tracker_screen.dart';
 import 'house_inspection_screen.dart';
 import 'rental_agreement_screen.dart';
@@ -34,6 +35,7 @@ class _AppShellState extends State<AppShell> {
           RentalAgreementScreen(),
           ExpiryTrackerScreen(),
           HouseInspectionScreen(),
+          ComplaintManagementScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -43,17 +45,22 @@ class _AppShellState extends State<AppShell> {
           NavigationDestination(
             icon: Icon(Icons.description_outlined),
             selectedIcon: Icon(Icons.description),
-            label: 'Agreement Guide',
+            label: 'Agreement',
           ),
           NavigationDestination(
             icon: Icon(Icons.event_note_outlined),
             selectedIcon: Icon(Icons.event_note),
-            label: 'Expiry Tracker',
+            label: 'Expiry',
           ),
           NavigationDestination(
             icon: Icon(Icons.fact_check_outlined),
             selectedIcon: Icon(Icons.fact_check),
             label: 'Inspection',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.support_agent_outlined),
+            selectedIcon: Icon(Icons.support_agent),
+            label: 'Complaints',
           ),
         ],
       ),
