@@ -7,6 +7,7 @@ import '../widgets/agreement_clause_card.dart';
 import '../widgets/document_checklist_tile.dart';
 import '../widgets/duration_overview_card.dart';
 import 'agreement_checklist_screen.dart';
+import 'emergency_info_screen.dart';
 import 'property_comparison_screen.dart';
 
 class RentalAgreementScreen extends StatefulWidget {
@@ -75,6 +76,18 @@ class _RentalAgreementScreenState extends State<RentalAgreementScreen> {
         appBar: AppBar(
           title: Text(content.title),
           actions: [
+            IconButton(
+              key: const Key('open_emergency_info_button'),
+              tooltip: 'Emergency Info',
+              icon: const Icon(Icons.emergency_outlined),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const EmergencyInfoScreen(),
+                  ),
+                );
+              },
+            ),
             IconButton(
               key: const Key('open_property_comparison_button'),
               tooltip: 'Compare Properties',
